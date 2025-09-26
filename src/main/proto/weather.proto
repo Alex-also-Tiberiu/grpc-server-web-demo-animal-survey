@@ -1,0 +1,22 @@
+syntax = "proto3";
+
+package com.animal.survey;
+
+option java_multiple_files = true;
+option java_package = "com.animal.survey";
+option java_outer_classname = "WeatherServiceProto";
+
+service WeatherService {
+  // client asks with a city, server streams WeatherResponse messages
+  rpc GetWeatherStream (WeatherRequest) returns (stream WeatherResponse);
+}
+
+message WeatherRequest {
+  string city = 1;
+}
+
+message WeatherResponse {
+  int32 temperature = 1;
+  string condition = 2;
+  int64 timestamp = 3; // epoch millis
+}

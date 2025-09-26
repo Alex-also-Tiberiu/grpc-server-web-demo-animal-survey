@@ -1,0 +1,19 @@
+spring:
+  grpc:
+#    server:
+#      port: 9090
+    web:
+      enabled: true
+      port: 8080
+  datasource:
+    url: jdbc:postgresql://localhost:5432/keysdb
+    username: myuser
+    password: mypassword
+    driver-class-name: org.postgresql.Driver
+    jpa:
+      hibernate:
+        ddl-auto: none
+#logging:
+#  level:
+#    org.springframework.grpc: DEBUG
+#    io.grpc: DEBUG

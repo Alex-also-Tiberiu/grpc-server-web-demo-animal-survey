@@ -1,0 +1,53 @@
+syntax = "proto3";
+
+package com.panda.grpc;
+
+option java_multiple_files = true;
+option java_package = "com.panda.grpc.proto";
+option java_outer_classname = "AnimalServiceProto";
+
+// Service definition
+service AnimalService {
+  rpc GetLastLocation (AnimalRequest) returns (LocationResponse);
+  rpc ListAnimals (Empty) returns (AnimalListResponse);
+  rpc GetObservations (AnimalRequest) returns (ObservationListResponse);
+}
+
+// Messages
+message Empty {}
+
+message AnimalRequest {
+  int64 animal_id = 1;
+}
+
+message AnimalInfo {
+  int64 id = 1;
+  string name = 2;
+  string species = 3;
+  string breed = 4;
+  string gender = 5;
+}
+
+message AnimalListResponse {
+  repeated AnimalInfo animals = 1;
+}
+
+message LocationResponse {
+  int64 animal_id = 1;
+  double latitude = 2;
+  double longitude = 3;
+  string description = 4;
+  string timestamp = 5;
+}
+
+message Observation {
+  int64 id = 1;
+  string observer_name = 2;
+  string type = 3;
+  string description = 4;
+  string created_at = 5;
+}
+
+message ObservationListResponse {
+  repeated Observation observations = 1;
+}
